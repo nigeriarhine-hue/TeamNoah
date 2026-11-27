@@ -39,26 +39,35 @@ export const Stage: React.FC<{
   icons?: IconState[];
   width?: number;
   height?: number;
-}> = ({ cam, pose, expr, bgBlur = 0, fgBlur = 0, screenMode, screenP, screenImg, icons, width, height }) => {
-  const frame = useCurrentFrame();
+  frameOverride?: number; // freeze-frame support
+  holdL?: React.ReactNode;
+  holdR?: React.ReactNode;
+  fgExtras?: React.ReactNode; // extra 3D objects on Byte's (foreground) layer
+  bgExtras?: React.ReactNode; // extra 3D objects in the room layer
+  bgFilter?: string;
+}> = ({ cam, pose, expr, bgBlur = 0, fgBlur = 0, screenMode, screenP, screenImg, icons, width, height, frameOverride, holdL, holdR, fgExtras, bgExtras, bgFilter }) => {
+  const live = useCurrentFrame();
+  const frame = frameOverride ?? live;
   const vc = useVideoConfig();
   const w = width ?? vc.width;
   const h = height ?? vc.height;
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={{ filter: bgBlur > 0.2 ? `blur(${bgBlur}px)` : undefined, transform: bgBlur > 0.2 ? "scale(1.03)" : undefined }}>
+      <AbsoluteFill style={{ filter: [bgBlur > 0.2 ? `blur(${bgBlur}px)` : "", bgFilter ?? ""].join(" ").trim() || undefined, transform: bgBlur > 0.2 ? "scale(1.03)" : undefined }}>
         <ThreeCanvas width={w} height={h} shadows gl={{ antialias: true, preserveDrawingBuffer: true }}>
           <CameraRig cam={cam} />
           <Lighting shadows />
           <Office frame={frame} screenMode={screenMode} screenP={screenP} screenImg={screenImg} icons={icons} />
+          {bgExtras}
         </ThreeCanvas>
       </AbsoluteFill>
-      {pose && (
+      {(pose || fgExtras) && (
         <AbsoluteFill style={{ filter: fgBlur > 0.2 ? `blur(${fgBlur}px)` : undefined }}>
           <ThreeCanvas width={w} height={h} gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }}>
             <CameraRig cam={cam} />
             <Lighting shadows={false} />
-            <Byte pose={pose} expr={expr} frame={frame} />
+            {pose && <Byte pose={pose} expr={expr} frame={frame} holdL={holdL} holdR={holdR} />}
+            {fgExtras}
           </ThreeCanvas>
         </AbsoluteFill>
       )}

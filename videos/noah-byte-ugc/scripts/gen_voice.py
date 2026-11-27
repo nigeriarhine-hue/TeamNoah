@@ -10,6 +10,8 @@ LINES = [
   "And before it makes changes, it shows me what it recommends, and asks for my approval.",
   "Honestly? I'd rather know what's wrong than just guess. Check out Noah. It's at on noah dot app.",
 ]
+if len(sys.argv) > 4:  # optional JSON list of lines for other episodes
+    LINES = json.load(open(sys.argv[4]))
 meta = []
 for i, t in enumerate(LINES, 1):
     s, sr = k.create(t, voice=VOICE, speed=SPEED, lang="en-us")

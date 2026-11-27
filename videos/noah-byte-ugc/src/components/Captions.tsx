@@ -1,6 +1,6 @@
 import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { TL } from "../anim";
+import { TL, Timeline } from "../anim";
 import { SANS } from "./Fonts";
 
 const VIOLET = "#8B5CF6";
@@ -51,9 +51,9 @@ type W = { w: string; s: number; e: number; line: number };
 
 const KEYWORDS = ["mind", "slow", "startup", "background", "apps", "noah", "explains", "changes", "recommends", "approval", "wrong", "guess", "onnoah.app"];
 
-const allWords = (): W[] => {
+const allWords = (tl: Timeline): W[] => {
   const out: W[] = [];
-  for (const L of TL.lines) {
+  for (const L of tl.lines) {
     const ws = L.words.map((w) => ({ ...w, line: L.line }));
     // spoken "on Noah dot app" is displayed as the real URL
     const i = ws.findIndex((w, k) => w.w.toLowerCase() === "on" && ws[k + 1]?.w.toLowerCase().startsWith("noah") && k > ws.length - 5);
@@ -66,8 +66,11 @@ const allWords = (): W[] => {
   return out;
 };
 
-const chunks = (() => {
-  const ws = allWords();
+const chunkCache = new WeakMap<object, W[][]>();
+const getChunks = (tl: Timeline): W[][] => {
+  const hit = chunkCache.get(tl);
+  if (hit) return hit;
+  const ws = allWords(tl);
   const res: W[][] = [];
   let cur: W[] = [];
   ws.forEach((w, i) => {
@@ -84,12 +87,14 @@ const chunks = (() => {
       cur = [];
     }
   });
+  chunkCache.set(tl, res);
   return res;
-})();
+};
 
-export const DialogueCaptions: React.FC<{ y: number; hidden?: (f: number) => boolean; size?: number }> = ({ y, hidden, size = 74 }) => {
+export const DialogueCaptions: React.FC<{ y: number; hidden?: (f: number) => boolean; size?: number; tl?: Timeline; keywords?: string[] }> = ({ y, hidden, size = 74, tl = TL, keywords = KEYWORDS }) => {
   const frame = useCurrentFrame();
-  const t = frame / TL.fps;
+  const t = frame / tl.fps;
+  const chunks = getChunks(tl);
   if (hidden?.(frame)) return null;
   const idx = chunks.findIndex((c, i) => {
     const start = c[0].s - 0.05;
@@ -107,7 +112,7 @@ export const DialogueCaptions: React.FC<{ y: number; hidden?: (f: number) => boo
         {c.map((w, i) => {
           const active = t >= w.s - 0.03;
           const clean = w.w.replace(/[^a-z0-9.']/gi, "").toLowerCase().replace(/\.$/, "");
-          const key = KEYWORDS.includes(clean);
+          const key = keywords.includes(clean);
           const display = w.w === "onnoah.app" ? "onnoah.app" : w.w.replace(/[,]$/, "").toUpperCase();
           return (
             <span key={i} style={{

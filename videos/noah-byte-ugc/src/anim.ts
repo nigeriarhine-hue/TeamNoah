@@ -53,8 +53,8 @@ export const blinkAmount = (f: number, at: number[]) => {
 export const mouthAt = (f: number) => TL.mouth[Math.max(0, Math.min(TL.mouth.length - 1, Math.round(f)))] ?? 0;
 
 // living face: expression + lipsync + blinks + eye darts
-export const liveExpr = (f: number, base: Expr, blinks: number[], opts: { look?: [number, number] } = {}): Expr => {
-  const m = mouthAt(f);
+export const liveExpr = (f: number, base: Expr, blinks: number[], opts: { look?: [number, number] } = {}, mouth: (f: number) => number = mouthAt): Expr => {
+  const m = mouth(f);
   const b = blinkAmount(f, blinks);
   const e = { ...base };
   e.mouthOpen = Math.max(e.mouthOpen, m * 0.95);
@@ -70,8 +70,8 @@ export const liveExpr = (f: number, base: Expr, blinks: number[], opts: { look?:
 };
 
 // talking body language on top of a pose
-export const liveBody = (f: number, p: Pose, amt = 1): Pose => {
-  const m = mouthAt(f);
+export const liveBody = (f: number, p: Pose, amt = 1, mouth: (f: number) => number = mouthAt): Pose => {
+  const m = mouth(f);
   const t = f / 30;
   return {
     ...p,
@@ -93,10 +93,12 @@ export const handheld = (f: number, amp = 1) => {
   };
 };
 
-export const wordFrame = (line: number, startsWith: string) => {
-  const L = TL.lines[line - 1];
+export type Timeline = typeof TL;
+export const wordFrame = (line: number, startsWith: string, tl: Timeline = TL) => {
+  const L = tl.lines[line - 1];
   const w = L.words.find((x) => x.w.toLowerCase().replace(/[^a-z0-9']/g, "").startsWith(startsWith));
   if (!w) throw new Error(`word ${startsWith} not in line ${line}`);
-  return Math.round(w.s * TL.fps);
+  return Math.round(w.s * tl.fps);
 };
-export const cueFrame = (name: string) => TL.cues.find((c) => c.name === name)!.frame;
+export const cueFrame = (name: string, tl: Timeline = TL) => tl.cues.find((c) => c.name === name)!.frame;
+export const mouthFrom = (tl: Timeline) => (f: number) => tl.mouth[Math.max(0, Math.min(tl.mouth.length - 1, Math.round(f)))] ?? 0;

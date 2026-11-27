@@ -68,3 +68,51 @@ node scripts/render-stills.mjs ByteReference out/stills 0
 ```
 
 `--gl=swangle` is required on GPU-less machines. Preview everything with `npm run studio`.
+
+---
+
+# Episode 2 — "DON'T DELETE THAT!" (23 s)
+
+Composition `NoahByteDontDelete` · source in `src/dontdelete/` · deliverables in
+`deliverables/dont-delete-that/`. Episode 1's composition, audio and deliverables are unchanged. The
+shared components (`Byte`, `Stage`, `Captions`, `anim`) gained **optional** props, and their defaults
+keep episode 1 identical.
+
+| File | What |
+|---|---|
+| `noah-byte-dont-delete-that.mp4` | 1080×1920, 30 fps, H.264 + AAC, 23.0 s, -14 LUFS |
+| `noah-byte-dont-delete-that-thumbnail.png` | Dedicated 1080×1920 Shorts thumbnail |
+| `noah-byte-dont-delete-that-thumbnail-landscape.png` | 1280×720 YouTube thumbnail |
+| `noah-byte-character-reference.png` | The same official Byte reference (same 3D model, unchanged) |
+| `audio/` | Master mix, voice/music/sfx stems, the five dialogue lines |
+
+## Storyboard as built (frames @30 fps)
+
+| Scene | Frames | Content |
+|---|---|---|
+| 1 Warning | 0–127 | Selfie. "DON'T DELETE THAT!" title, a generic *Storage almost full* alert pops on the monitor (the camera pans to it), shocked Byte, then a manic push-in on "delete… everything!" |
+| 2 Comedy | 127–229 | Folders and files burst out of the PC. Byte grabs at them and dangles a "Stuff" folder over a trash bin, then grabs **IMPORTANT STUFF**, then freeze-frame with record scratch (the music stops), a desaturated zoom on his eyes and a "DON'T DELETE THAT!" stamp. "Wait! Maybe not everything!" |
+| 3 Takeaway | 229–372 | He sets the folder down and the loose files organize into a neat grid. "DON'T DELETE RANDOM FILES. / CHECK FIRST." He points at the PC and whips the camera to it |
+| 4 Noah | 372–504 | The monitor shows real Noah, then the genuine UI: *Checking disk space* → *Measure the common large disk consumers / Find the largest individual files* → findings (*C: drive free 58 GB / 476 GB*, *Old FL Studio ~12 GB*) → recommendations (*Clear temp files…*, *Reclaim old FL Studio installers*) |
+| 5 Control + CTA | 504–690 | Selfie. The genuine "Can Noah do this?" approval dialog, with "Go ahead" clicked on "approve". Thumbs-up push-in, then the end card (NOAH · FREE PC CHECK · Describe it. Approve it. Done. · onnoah.app) on screen for ~3.3 s |
+
+## Product accuracy
+
+All Noah UI comes from the real screenshots in the repo root (`IMG_0585`, `IMG_0587`, `IMG_0588`,
+`IMG_0593`). Every storage finding and recommendation shown is one Noah actually produced in that
+recorded session. Nothing is invented, and nothing implies an automatic cleanup: changes happen only
+after the approval dialog. The "Storage almost full" alert and the file-manager window on Byte's PC
+are generic, unbranded illustrations of *his* computer. They are not Noah UI and are not presented as
+Noah results.
+
+## Rebuild
+
+```bash
+~/.venv-tts/bin/python scripts/gen_voice.py audio-src/dont-delete am_puck 1.1 audio-src/dont-delete/lines-script.json
+~/.venv-tts/bin/python scripts/align.py audio-src/dont-delete
+~/.venv-tts/bin/python scripts/build_audio_dont_delete.py
+./scripts/normalize_audio.sh public/audio/dont-delete/mix.wav
+npx remotion render src/index.ts NoahByteDontDelete out/noah-byte-dont-delete-that.mp4 --gl=swangle --crf=17 --audio-bitrate=320k
+node scripts/render-stills.mjs DontDeleteThumbShorts out/dd 0
+node scripts/render-stills.mjs DontDeleteThumbLandscape out/dd 0
+```

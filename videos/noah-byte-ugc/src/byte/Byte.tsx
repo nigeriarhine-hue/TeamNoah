@@ -147,7 +147,7 @@ const useByteAssets = () =>
 type Assets = ReturnType<typeof useByteAssets>;
 
 // ------------------------------------------------------------------ arm
-const Hand: React.FC<{ a: Assets; p: ArmPose }> = ({ a, p }) => {
+const Hand: React.FC<{ a: Assets; p: ArmPose; hold?: React.ReactNode }> = ({ a, p, hold }) => {
   const fingers = [-0.07, 0.0, 0.07];
   return (
     <group rotation={[p.wristX, 0, p.wristZ]}>
@@ -168,11 +168,12 @@ const Hand: React.FC<{ a: Assets; p: ArmPose }> = ({ a, p }) => {
       <group position={[-0.03, -0.12, 0.12]} rotation={[-Math.PI / 2 * p.thumb + 0.3 * (1 - p.thumb), 0, -0.35 * (1 - p.thumb)]}>
         <mesh material={a.trimMat} position={[0, -0.08, 0]} geometry={a.capsule(0.05, 0.1)} castShadow />
       </group>
+      {hold && <group position={[0, -0.22, 0]}>{hold}</group>}
     </group>
   );
 };
 
-const Arm: React.FC<{ a: Assets; p: ArmPose; side: 1 | -1 }> = ({ a, p, side }) => (
+const Arm: React.FC<{ a: Assets; p: ArmPose; side: 1 | -1; hold?: React.ReactNode }> = ({ a, p, side, hold }) => (
   <group position={[0.72 * side, 0.3, 0]} scale={[side, 1, 1]}>
     <group rotation={[-p.raise, p.twist, p.spread]}>
       <mesh material={a.jointMat} castShadow>
@@ -187,7 +188,7 @@ const Arm: React.FC<{ a: Assets; p: ArmPose; side: 1 | -1 }> = ({ a, p, side }) 
         </mesh>
         <mesh material={a.shellMat} geometry={a.capsule(0.11, 0.26)} position={[0, -0.22, 0]} castShadow />
         <group position={[0, -0.42, 0]}>
-          <Hand a={a} p={p} />
+          <Hand a={a} p={p} hold={hold} />
         </group>
       </group>
     </group>
@@ -195,7 +196,7 @@ const Arm: React.FC<{ a: Assets; p: ArmPose; side: 1 | -1 }> = ({ a, p, side }) 
 );
 
 // ------------------------------------------------------------------ Byte
-export const Byte: React.FC<{ pose: Pose; expr: Expr; frame: number; scale?: number }> = ({ pose, expr, frame, scale = 1 }) => {
+export const Byte: React.FC<{ pose: Pose; expr: Expr; frame: number; scale?: number; holdL?: React.ReactNode; holdR?: React.ReactNode }> = ({ pose, expr, frame, scale = 1, holdL, holdR }) => {
   const a = useByteAssets();
   // capsule arms use plain colour (vertex colours need a 'color' attribute)
   const armMat = useMemo(() => new THREE.MeshPhysicalMaterial({ color: "#6a6cf8", roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.12 }), []);
@@ -230,8 +231,8 @@ export const Byte: React.FC<{ pose: Pose; expr: Expr; frame: number; scale?: num
         <cylinderGeometry args={[0.2, 0.26, 0.26, 32]} />
       </mesh>
 
-      <Arm a={aArm} p={pose.armR} side={-1} />
-      <Arm a={aArm} p={pose.armL} side={1} />
+      <Arm a={aArm} p={pose.armR} side={-1} hold={holdR} />
+      <Arm a={aArm} p={pose.armL} side={1} hold={holdL} />
 
       {/* head pivots at the neck */}
       <group position={[0, 0.94, 0]} rotation={[pose.headPitch, pose.headYaw, pose.headRoll]}>

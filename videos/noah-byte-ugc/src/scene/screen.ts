@@ -1,7 +1,7 @@
 // 2D canvas drawings used as textures: the monitor screen and the generic app icons.
 // No third-party logos or recognisable app branding anywhere.
 
-export type ScreenMode = "off" | "boot" | "busy" | "noah";
+export type ScreenMode = "off" | "boot" | "busy" | "noah" | "storage" | "explorer";
 
 const rr = (c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) => {
   c.beginPath();
@@ -112,6 +112,10 @@ export const drawScreen = (
       rr(c, W / 2 - 270 + i * 60, H - 52, 40, 40, 10);
       c.fill();
     }
+    return;
+  }
+  if (mode === "storage" || mode === "explorer") {
+    drawStorageModes(c, mode, p, t);
     return;
   }
   // genuine Noah UI screenshot, letterboxed onto the monitor
@@ -251,4 +255,118 @@ export const drawIcon = (cv: HTMLCanvasElement, kind: IconKind) => {
   c.textAlign = "center";
   c.textBaseline = "middle";
   c.fillText("!", S * 0.84, S * 0.165);
+};
+
+// ---------------------------------------------------------------- episode 2 screens (generic, unbranded)
+const wallpaper = (c: CanvasRenderingContext2D) => {
+  const g = c.createLinearGradient(0, 0, SCREEN_W, SCREEN_H);
+  g.addColorStop(0, "#2a6f97");
+  g.addColorStop(0.55, "#3d4fb8");
+  g.addColorStop(1, "#6a3aa8");
+  c.fillStyle = g;
+  c.fillRect(0, 0, SCREEN_W, SCREEN_H);
+  c.globalAlpha = 0.22;
+  c.fillStyle = "#fff";
+  for (let i = 0; i < 3; i++) {
+    c.beginPath();
+    c.ellipse(SCREEN_W * (0.2 + i * 0.35), SCREEN_H * (0.75 - i * 0.12), 420, 120, -0.3, 0, Math.PI * 2);
+    c.fill();
+  }
+  c.globalAlpha = 1;
+};
+
+export const drawFolderGlyph = (c: CanvasRenderingContext2D, x: number, y: number, w: number, col = "#f7b733") => {
+  const h = w * 0.74;
+  c.fillStyle = "#d9921a";
+  rr(c, x, y, w * 0.45, h * 0.3, w * 0.06);
+  c.fill();
+  c.fillStyle = col;
+  rr(c, x, y + h * 0.14, w, h * 0.86, w * 0.08);
+  c.fill();
+};
+
+const drawStorageModes = (c: CanvasRenderingContext2D, mode: "storage" | "explorer", p: number, t: number) => {
+  const W = SCREEN_W, H = SCREEN_H;
+  wallpaper(c);
+  // file-manager window full of generic folders
+  const wx = 90, wy = 50, ww = W - 180, wh = H - 150;
+  c.fillStyle = "rgba(0,0,0,0.25)";
+  rr(c, wx + 10, wy + 14, ww, wh, 22);
+  c.fill();
+  c.fillStyle = "#f5f6fb";
+  rr(c, wx, wy, ww, wh, 22);
+  c.fill();
+  c.fillStyle = "#e3e6f3";
+  rr(c, wx, wy, ww, 56, 22);
+  c.fill();
+  c.fillRect(wx, wy + 30, ww, 26);
+  c.fillStyle = "#c9cde0";
+  c.fillRect(wx + 24, wy + 74, 160, wh - 100);
+  const labels = ["Stuff", "Misc", "New folder", "New folder (2)", "Old things", "Random", "Downloads", "Untitled", "IMPORTANT STUFF", "Things 2", "Folder", "Temp-ish"];
+  c.font = "600 22px sans-serif";
+  c.textAlign = "center";
+  labels.forEach((lb, i) => {
+    const col = i % 4, row = Math.floor(i / 4);
+    const fx = wx + 240 + col * 220, fy = wy + 90 + row * 170;
+    const gone = mode === "explorer" && i !== 8 && p * 12 > i ; // folders "fly out" of the window during the gag
+    if (gone) return;
+    drawFolderGlyph(c, fx, fy, 120, i === 8 ? "#ff5a5f" : "#f7b733");
+    c.fillStyle = "#30344d";
+    c.fillText(lb, fx + 60, fy + 128);
+  });
+  // storage bar at the bottom of the window
+  const bx = wx + 240, by = wy + wh - 52, bw = ww - 300;
+  c.fillStyle = "#dfe2ee";
+  rr(c, bx, by, bw, 22, 11);
+  c.fill();
+  c.fillStyle = "#ef4444";
+  rr(c, bx, by, bw * 0.97, 22, 11);
+  c.fill();
+  // taskbar
+  c.fillStyle = "rgba(15,18,35,0.85)";
+  c.fillRect(0, H - 64, W, 64);
+  if (mode !== "storage") return;
+  // generic "storage almost full" alert sliding in
+  const k = Math.min(1, p * 2.2);
+  const e = 1 - Math.pow(1 - k, 3);
+  const ax = 40 - (1 - e) * 640, ay = 150;
+  const pulse = 0.5 + 0.5 * Math.sin(t * 10);
+  // whole-screen red pulse so the alert reads even when the screen is partly hidden
+  c.strokeStyle = `rgba(239,68,68,${(0.45 + 0.5 * pulse) * e})`;
+  c.lineWidth = 26;
+  c.strokeRect(13, 13, W - 26, H - 26);
+  c.fillStyle = "rgba(0,0,0,0.35)";
+  rr(c, ax + 8, ay + 12, 520, 220, 24);
+  c.fill();
+  c.fillStyle = "#ffffff";
+  rr(c, ax, ay, 520, 220, 24);
+  c.fill();
+  c.strokeStyle = `rgba(239,68,68,${0.55 + 0.45 * pulse})`;
+  c.lineWidth = 8;
+  rr(c, ax, ay, 520, 220, 24);
+  c.stroke();
+  // warning triangle
+  c.fillStyle = "#ef4444";
+  c.beginPath();
+  c.moveTo(ax + 70, ay + 40);
+  c.lineTo(ax + 122, ay + 128);
+  c.lineTo(ax + 18, ay + 128);
+  c.closePath();
+  c.fill();
+  c.fillStyle = "#fff";
+  c.fillRect(ax + 65, ay + 70, 10, 32);
+  c.fillRect(ax + 65, ay + 108, 10, 10);
+  c.textAlign = "left";
+  c.fillStyle = "#14163d";
+  c.font = "800 40px sans-serif";
+  c.fillText("Storage almost full", ax + 145, ay + 82);
+  c.font = "500 26px sans-serif";
+  c.fillStyle = "#5a5f78";
+  c.fillText("Your drive is running out of space.", ax + 145, ay + 122);
+  c.fillStyle = "#eceef6";
+  rr(c, ax + 40, ay + 160, 440, 26, 13);
+  c.fill();
+  c.fillStyle = "#ef4444";
+  rr(c, ax + 40, ay + 160, 440 * 0.97, 26, 13);
+  c.fill();
 };

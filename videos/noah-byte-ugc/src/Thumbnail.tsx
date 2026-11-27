@@ -14,7 +14,7 @@ const icons = (spread = 1): IconState[] =>
   ([[-1.25, 1.75, 0.6], [0.35, 2.15, 0.9], [1.35, 1.45, 0.5], [-1.45, 0.45, 1.3], [1.45, 0.05, 1.1], [-0.95, -1.45, 1.0], [0.95, -1.35, 1.3], [-0.2, 2.85, 0.4]] as const)
     .map(([x, y, z], i) => ({ idx: i, p: 1, x: x * spread, y, z }));
 
-const Headline: React.FC<{ size: number; lines: string[]; hiLine?: number }> = ({ size, lines, hiLine = 2 }) => (
+export const Headline: React.FC<{ size: number; lines: string[]; hiLine?: number }> = ({ size, lines, hiLine = 2 }) => (
   <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: size, lineHeight: 0.98, letterSpacing: -2, color: "#fff", textTransform: "uppercase" }}>
     {lines.map((l, i) => (
       <div key={i} style={{ display: "block" }}>
@@ -27,7 +27,7 @@ const Headline: React.FC<{ size: number; lines: string[]; hiLine?: number }> = (
   </div>
 );
 
-const NoahBadge: React.FC<{ scale?: number }> = ({ scale = 1 }) => (
+export const NoahBadge: React.FC<{ scale?: number }> = ({ scale = 1 }) => (
   <div style={{ display: "inline-flex", alignItems: "center", gap: 14 * scale, background: "#1A1D61", padding: `${12 * scale}px ${26 * scale}px ${12 * scale}px ${16 * scale}px`, borderRadius: 999, boxShadow: "0 10px 30px rgba(0,0,0,0.35), inset 0 0 0 2px rgba(199,203,255,0.3)" }}>
     <Img src={staticFile("brand/noah-mark-dark.svg")} style={{ width: 54 * scale, height: 54 * scale }} />
     <span style={{ fontFamily: SANS, fontWeight: 800, fontSize: 38 * scale, color: "#fff", letterSpacing: 2 }}>NOAH</span>
