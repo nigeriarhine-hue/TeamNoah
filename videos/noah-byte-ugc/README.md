@@ -116,3 +116,27 @@ npx remotion render src/index.ts NoahByteDontDelete out/noah-byte-dont-delete-th
 node scripts/render-stills.mjs DontDeleteThumbShorts out/dd 0
 node scripts/render-stills.mjs DontDeleteThumbLandscape out/dd 0
 ```
+
+---
+
+# Episode 3 — "I WAS ABOUT TO REPLACE MY PC!" (26.3 s)
+
+Composition `NoahByteReplacePC` · source in `src/replacepc/` · deliverables in `deliverables/replace-my-pc/`
+(video, Shorts + landscape thumbnails, character reference, audio, `seo.md`). It uses the same 3D Byte as
+episodes 1–2, and episodes 1–2 are untouched.
+
+**Noah UI:** the real screenshots `IMG_0585/0588/0593/0594` are re-themed to the light Noah look by
+`scripts/light_theme.py` (output in `public/ui-light/`). Only colour changes; every pixel stays in place,
+so all text, findings and controls are exactly what Noah showed. The story uses Noah's real diagnosis
+("loading seven programs at every startup plus a busy background load"), its real recommendations, and
+the real approval → "Approved: Action approved" sequence. It makes no claims about guaranteed speed-ups or
+avoiding a new PC. The shopping page and "$$$$" price tag are generic illustrations with no retailer and
+no real price.
+
+```bash
+~/.venv-tts/bin/python scripts/gen_voice.py audio-src/replace-pc am_puck 1.12 audio-src/replace-pc/lines-script.json
+~/.venv-tts/bin/python scripts/align.py audio-src/replace-pc      # then fix "NOAA" -> "Noah" in lines.json (caption text only)
+~/.venv-tts/bin/python scripts/build_audio_replace_pc.py && ./scripts/normalize_audio.sh public/audio/replace-pc/mix.wav
+~/.venv-tts/bin/python scripts/light_theme.py public/ui-light public/ui/IMG_0585.jpeg public/ui/IMG_0588.jpeg public/ui/IMG_0593.jpeg public/ui/IMG_0594.jpeg
+npx remotion render src/index.ts NoahByteReplacePC out/noah-byte-replace-my-pc.mp4 --gl=swangle --crf=17 --audio-bitrate=320k
+```
