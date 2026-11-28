@@ -27,7 +27,7 @@ const labelTexture = (text: string, bg: string, fg: string, w = 512, h = 160) =>
   return t;
 };
 
-const roundedBoxShape = (w: number, h: number, r: number) => {
+export const roundedBoxShape = (w: number, h: number, r: number) => {
   const s = new THREE.Shape();
   s.moveTo(-w / 2 + r, -h / 2);
   s.lineTo(w / 2 - r, -h / 2);
@@ -41,7 +41,7 @@ const roundedBoxShape = (w: number, h: number, r: number) => {
   return s;
 };
 
-const slab = (w: number, h: number, d: number, r: number) => {
+export const slab = (w: number, h: number, d: number, r: number) => {
   const g = new THREE.ExtrudeGeometry(roundedBoxShape(w, h, r), { depth: d, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 3, curveSegments: 10 });
   g.translate(0, 0, -d / 2);
   return g;

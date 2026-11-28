@@ -17,7 +17,8 @@ export const UIViewport: React.FC<{
   vw: number;
   vh: number;
   fade?: number;
-}> = ({ shots, highlights = [], cursor, vw, vh, fade = 7 }) => {
+  dir?: string; // folder under public/ holding the screenshots
+}> = ({ shots, highlights = [], cursor, vw, vh, fade = 7, dir = "ui" }) => {
   const frame = useCurrentFrame();
   const visible = shots.filter((s) => frame >= s.from - fade && frame < s.to + fade);
   return (
@@ -37,7 +38,7 @@ export const UIViewport: React.FC<{
         const cur = cursor && cursor.img === s.img ? cursorPos(frame, cursor.keys) : null;
         return (
           <div key={s.img + s.from} style={{ position: "absolute", left: 0, top: 0, width: SHOT_W, height: s.h, transformOrigin: "0 0", transform: `translate(${tx}px, ${ty}px) scale(${scale})`, opacity: op }}>
-            <Img src={staticFile(`ui/${s.img}`)} style={{ width: SHOT_W, height: s.h, display: "block" }} />
+            <Img src={staticFile(`${dir}/${s.img}`)} style={{ width: SHOT_W, height: s.h, display: "block" }} />
             {hs.map((h, i) => {
               const p = easeOut(clamp01((frame - h.from) / 10));
               const o = interpolate(frame, [h.to - 5, h.to], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });

@@ -1,7 +1,7 @@
 // 2D canvas drawings used as textures: the monitor screen and the generic app icons.
 // No third-party logos or recognisable app branding anywhere.
 
-export type ScreenMode = "off" | "boot" | "busy" | "noah" | "storage" | "explorer";
+export type ScreenMode = "off" | "boot" | "busy" | "noah" | "storage" | "explorer" | "shop";
 
 const rr = (c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) => {
   c.beginPath();
@@ -112,6 +112,10 @@ export const drawScreen = (
       rr(c, W / 2 - 270 + i * 60, H - 52, 40, 40, 10);
       c.fill();
     }
+    return;
+  }
+  if (mode === "shop") {
+    drawShop(c, p, t);
     return;
   }
   if (mode === "storage" || mode === "explorer") {
@@ -369,4 +373,87 @@ const drawStorageModes = (c: CanvasRenderingContext2D, mode: "storage" | "explor
   c.fillStyle = "#ef4444";
   rr(c, ax + 40, ay + 160, 440 * 0.97, 26, 13);
   c.fill();
+};
+
+// ---------------------------------------------------------------- episode 3: generic, unbranded shopping page
+// The price is deliberately "$$$$" - clearly illustrative, not a real product or retailer price.
+export const drawShop = (c: CanvasRenderingContext2D, p: number, t: number) => {
+  const W = SCREEN_W, H = SCREEN_H;
+  c.fillStyle = "#f4f5fa";
+  c.fillRect(0, 0, W, H);
+  // header bar (no store name, no logo)
+  c.fillStyle = "#1f2440";
+  c.fillRect(0, 0, W, 78);
+  c.fillStyle = "#3a4170";
+  rr(c, 200, 20, 640, 38, 19);
+  c.fill();
+  c.fillStyle = "#9aa3c7";
+  c.font = "500 22px sans-serif";
+  c.textAlign = "left";
+  c.fillText("new computer", 230, 47);
+  c.fillStyle = "#fff";
+  rr(c, W - 150, 22, 100, 36, 10);
+  c.fill();
+  // product image: generic tower + monitor illustration
+  c.fillStyle = "#ffffff";
+  rr(c, 60, 110, 560, 560, 26);
+  c.fill();
+  const g = c.createLinearGradient(120, 180, 520, 560);
+  g.addColorStop(0, "#2b2f45");
+  g.addColorStop(1, "#11131f");
+  c.fillStyle = g;
+  rr(c, 110, 210, 300, 210, 14);
+  c.fill();
+  const sg = c.createLinearGradient(120, 220, 400, 410);
+  sg.addColorStop(0, "#5b8cff");
+  sg.addColorStop(1, "#a855f7");
+  c.fillStyle = sg;
+  rr(c, 124, 224, 272, 182, 8);
+  c.fill();
+  c.fillStyle = "#2b2f45";
+  c.fillRect(245, 420, 30, 60);
+  rr(c, 195, 476, 130, 16, 8);
+  c.fill();
+  c.fillStyle = g;
+  rr(c, 440, 190, 130, 330, 16);
+  c.fill();
+  for (let i = 0; i < 3; i++) {
+    c.fillStyle = ["#22d3ee", "#a855f7", "#f472b6"][i];
+    c.beginPath();
+    c.arc(505, 250 + i * 70, 22, 0, Math.PI * 2);
+    c.fill();
+  }
+  // product details
+  c.fillStyle = "#14163d";
+  c.font = "800 52px sans-serif";
+  c.fillText("Brand-New PC", 670, 170);
+  c.fillStyle = "#f59e0b";
+  c.font = "700 34px sans-serif";
+  c.fillText("★★★★★", 670, 225);
+  c.fillStyle = "#6b7090";
+  c.font = "500 26px sans-serif";
+  ["So fast. So shiny.", "Your old one could never.", "(Probably.)"].forEach((l, i) => c.fillText(l, 670, 285 + i * 40));
+  // price - revealed with a bounce, flashing red
+  const k = Math.min(1, Math.max(0, p));
+  if (k > 0) {
+    const e = 1 + Math.sin(Math.min(1, k * 1.4) * Math.PI) * 0.35;
+    c.save();
+    c.translate(800, 470);
+    c.scale(e * Math.min(1, k * 2), e * Math.min(1, k * 2));
+    c.fillStyle = Math.sin(t * 14) > 0 ? "#ef4444" : "#dc2626";
+    rr(c, -140, -60, 400, 120, 22);
+    c.fill();
+    c.fillStyle = "#fff";
+    c.font = "900 96px sans-serif";
+    c.textAlign = "center";
+    c.fillText("$$$$", 60, 34);
+    c.restore();
+  }
+  c.textAlign = "left";
+  c.fillStyle = "#14163d";
+  rr(c, 670, 580, 420, 74, 37);
+  c.fill();
+  c.fillStyle = "#fff";
+  c.font = "800 32px sans-serif";
+  c.fillText("Add to cart", 790, 628);
 };

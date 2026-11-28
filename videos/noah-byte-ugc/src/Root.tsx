@@ -6,6 +6,8 @@ import { TL } from "./anim";
 import { ThumbnailLandscape, ThumbnailShorts } from "./Thumbnail";
 import { DontDeleteThat, TL2 } from "./dontdelete/DontDeleteThat";
 import { DDThumbLandscape, DDThumbShorts } from "./dontdelete/Thumbnails";
+import { ReplacePC, TL3 } from "./replacepc/ReplacePC";
+import { RPThumbLandscape, RPThumbShorts } from "./replacepc/Thumbnails";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -17,5 +19,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="NoahByteDontDelete" component={DontDeleteThat} durationInFrames={TL2.durationInFrames} fps={30} width={1080} height={1920} />
     <Composition id="DontDeleteThumbShorts" component={DDThumbShorts} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="DontDeleteThumbLandscape" component={DDThumbLandscape} durationInFrames={1} fps={30} width={1280} height={720} />
+    {/* Episode 3: I WAS ABOUT TO REPLACE MY PC! */}
+    <Composition id="NoahByteReplacePC" component={ReplacePC} durationInFrames={TL3.durationInFrames} fps={30} width={1080} height={1920} />
+    <Composition id="ReplacePCThumbShorts" component={RPThumbShorts} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="ReplacePCThumbLandscape" component={RPThumbLandscape} durationInFrames={1} fps={30} width={1280} height={720} />
   </>
 );
