@@ -2,7 +2,10 @@
 
 | File | What it is |
 |---|---|
-| `noah-short-20s.mp4` | Final video, 1080×1920, 30 fps, 20 s, no audio (add a track in YouTube Studio or your editor) |
+| `noah-short-20s-with-audio.mp4` | **Upload this one.** 1080×1920, 30 fps, 20 s, with voiceover, music and sound effects, mixed to −14 LUFS |
+| `noah-short-20s.mp4` | Same video with no audio |
+| `audio/voiceover.wav` | Voiceover stem only (Kokoro TTS, voice `af_heart`, Apache-2.0 model) |
+| `audio/music-and-sfx.wav` | Music bed and sound effects without the voice. Original, generated in code, so it's royalty-free |
 | `noah-short.html` | The live animation the video was rendered from. Open it in a browser to preview; click to restart |
 | `thumbnails/short-cover-why-so-slow-1080x1920.png` | Shorts cover: the problem hook |
 | `thumbnails/short-cover-done-1080x1920.png` | Shorts cover: the result |
@@ -26,3 +29,19 @@ All figures come from the app screenshots in the repo root (IMG_0583–0595).
 
 Open `noah-short.html?render` in Playwright, call `seek(t)` for each frame (t = i/30, i = 0…599),
 screenshot each frame at 1080×1920, then pipe the frames into ffmpeg (`-framerate 30 -c:v libx264 -pix_fmt yuv420p`).
+
+## Voiceover script
+
+| At | Line |
+|---|---|
+| 0.35 s | My PC feels slow. Sound familiar? |
+| 3.15 s | Noah runs real diagnostics. Not guesses. |
+| 6.75 s | It finds the real cause. Seven startup apps, and twelve gigs of junk. |
+| 10.55 s | Then gives you a plan, in plain English. |
+| 13.95 s | And nothing happens until you say go. |
+| 16.55 s | Done. Your PC, lighter. |
+| 18.95 s | Noah. |
+
+Music: 120 BPM, C–G–Am–F, with kick, clap, hats, pulsing bass, a plucked arpeggio and a pad.
+It ducks under the voice, with whooshes on scene cuts, blips on pop-ins, ticks on the checklist,
+a chime on "Done." and a final hit on the logo.
