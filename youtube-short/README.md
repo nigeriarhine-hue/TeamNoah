@@ -45,3 +45,25 @@ screenshot each frame at 1080×1920, then pipe the frames into ffmpeg (`-framera
 Music: 120 BPM, C–G–Am–F, with kick, clap, hats, pulsing bass, a plucked arpeggio and a pad.
 It ducks under the voice, with whooshes on scene cuts, blips on pop-ins, ticks on the checklist,
 a chime on "Done." and a final hit on the logo.
+
+---
+
+# Short #2 — Startup apps (26 s)
+
+| File | What it is |
+|---|---|
+| `noah-short-startup-apps.mp4` | **Upload this one.** 1080×1920, 30 fps, 26 s, with voiceover, music and sound effects |
+| `noah-short-startup-apps.html` | The animation it was rendered from |
+| `thumbnails/startup-apps-cover-1080x1920.png` | Shorts cover |
+| `thumbnails/startup-apps-landscape-1280x720.png` | 16:9 thumbnail |
+| `SEO-startup-apps.md` | Title, description, tags, hashtags, pinned comment |
+
+| Time | Scene | Voiceover |
+|---|---|---|
+| 0–3.2 s | Boot screen stuck "Starting up…", with chips popping out | Slow from the second you turn it on? |
+| 3.2–7.6 s | Startup apps list (Battle.net, Teams, Avid Link, Edge, +3) and a "7" badge | The usual culprit: startup apps. This PC had seven. |
+| 7.6–11.4 s | Processor / Memory / Disk meters spike (illustrative) | They all fight for your PC at once, then keep running. |
+| 11.4–16.8 s | **The manual way** (5 Task Manager steps) **vs. With Noah** (one sentence) | By hand? Task Manager, Startup tab, then google every name. / With Noah, you just say what's wrong. |
+| 16.8–20.4 s | Noah's plan, then Go ahead → Approved | Noah asks before turning anything off. |
+| 20.4–23.6 s | Startup toggles: Teams switches off, the rest stay on | Teams no longer launches at boot. You choose what stays. |
+| 23.6–26 s | Noah end card | Noah. Finds what's actually wrong. |
