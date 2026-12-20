@@ -8,6 +8,8 @@ import { DontDeleteThat, TL2 } from "./dontdelete/DontDeleteThat";
 import { DDThumbLandscape, DDThumbShorts } from "./dontdelete/Thumbnails";
 import { ReplacePC, TL3 } from "./replacepc/ReplacePC";
 import { RPThumbLandscape, RPThumbShorts } from "./replacepc/Thumbnails";
+import { Features, TL4 } from "./features/Features";
+import { FTThumbLandscape, FTThumbShorts } from "./features/Thumbnails";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -23,5 +25,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="NoahByteReplacePC" component={ReplacePC} durationInFrames={TL3.durationInFrames} fps={30} width={1080} height={1920} />
     <Composition id="ReplacePCThumbShorts" component={RPThumbShorts} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="ReplacePCThumbLandscape" component={RPThumbLandscape} durationInFrames={1} fps={30} width={1280} height={720} />
+    {/* Episode 4: 5 things Noah does (quiz + features) */}
+    <Composition id="NoahByteFeatures" component={Features} durationInFrames={TL4.durationInFrames} fps={30} width={1080} height={1920} />
+    <Composition id="FeaturesThumbShorts" component={FTThumbShorts} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="FeaturesThumbLandscape" component={FTThumbLandscape} durationInFrames={1} fps={30} width={1280} height={720} />
   </>
 );
