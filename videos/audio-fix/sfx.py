@@ -1,6 +1,6 @@
 """Builds the soundtrack (pad + UI sound effects) for the Noah audio short. Usage: python3 sfx.py sfx.json out.wav"""
 import json, sys, wave, numpy as np
-SR=48000; D=40.0; N=int(SR*D); rng=np.random.default_rng(7)
+SR=48000; D=45.5; N=int(SR*D); rng=np.random.default_rng(7)
 L=np.zeros(N); R=np.zeros(N)
 def add(sig,t,g=1.0,pan=0.0):
     i=int(t*SR); s=sig[:max(0,min(len(sig),N-i))]*g
@@ -52,25 +52,26 @@ beat=60/100; k=np.zeros(N)
 n=int(0.25*SR); tt=np.arange(n)/SR
 kick=np.sin(2*np.pi*(55+70*np.exp(-tt/0.03))*tt)*np.exp(-tt/0.12)*0.32
 hat=rng.standard_normal(int(0.05*SR))*env(int(0.05*SR),0.001,0.01)*0.05
-bt=4.6
-while bt<35.2:
-    if not (17.0<bt<19.4): add(kick,bt); add(hat,bt+beat/2,pan=0.3)
+bt=4.1
+while bt<38.85:
+    if not (20.9<bt<23.3): add(kick,bt); add(hat,bt+beat/2,pan=0.3)
     bt+=beat
 L+=pad; R+=pad
 
 # --- events ---
-add(broken(),0.0,1.0)
+# (the 'broken audio' intro sting is left out: the voiceover starts at 0s)
+X=3.9  # demo scene offset
 for e in json.load(open(sys.argv[1])):
     if e['k']=='pop': add(pop(),e['t']+0.04,0.30,pan=rng.uniform(-.3,.3))
     else: add(whoosh(),max(0,e['t']-0.25),0.35)
 TYPE="My mic stopped working in Zoom"
 for i in range(len(TYPE)):
-    if TYPE[i]!=' ': add(click(),19.9+1.2*i/len(TYPE),0.25,pan=0.2)
-add(whoosh(0.35),21.15,0.3)
-for i in range(3): add(pop(1200,1600,0.08),21.95+i*0.45+0.5,0.25)
-add(whoosh(0.6),23.2,0.25)
-add(click(),28.0,0.9)
-add(chime(),29.7,1.0)
+    if TYPE[i]!=' ': add(click(),X+19.9+1.2*i/len(TYPE),0.25,pan=0.2)
+add(whoosh(0.35),X+21.15,0.3)
+for i in range(3): add(pop(1200,1600,0.08),X+21.95+i*0.45+0.5,0.25)
+add(whoosh(0.6),X+23.2,0.25)
+add(click(),X+28.0,0.9)
+add(chime(),X+29.1,1.0)
 
 m=np.stack([L,R],1); m/=max(1e-9,np.abs(m).max()/0.89)
 with wave.open(sys.argv[2],'wb') as w:
