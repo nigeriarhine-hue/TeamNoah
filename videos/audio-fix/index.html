@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Noah — Mac audio fixes (vertical short)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
+<style>
+:root{
+  --bg:#ECE8DF; --paper:#FFFFFF; --ink:#2A251F; --muted:rgba(60,50,40,.62); --line:rgba(60,50,40,.14);
+  --indigo:#4F46E5; --violet:#7C3AED; --blue:#2563EB; --teal:#0D9488; --amber:#D97706; --navy:#1A1D61; --red:#E5484D;
+  --sans:"Plus Jakarta Sans",-apple-system,sans-serif; --serif:"Instrument Serif",serif;
+  --mono:ui-monospace,SFMono-Regular,"JetBrains Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#ddd}
+body{display:flex;justify-content:center}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:var(--sans);color:var(--ink);transform-origin:top center}
+#bg{position:absolute;inset:0;
+  background:
+   radial-gradient(900px 700px at 80% 8%, rgba(99,102,241,.20), transparent 70%),
+   radial-gradient(800px 700px at 10% 95%, rgba(124,58,237,.12), transparent 70%),
+   radial-gradient(circle at 1px 1px, rgba(60,50,40,.10) 1.6px, transparent 1.7px) 0 0/44px 44px;}
+.a{position:absolute;opacity:0;will-change:transform,opacity}
+.scene{position:absolute;inset:0;opacity:0}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.center{left:0;right:0;text-align:center}
+.eyebrow{font-family:var(--mono);font-size:26px;letter-spacing:.18em;color:var(--indigo);text-transform:uppercase;font-weight:600}
+.eyebrow:before{content:"";display:inline-block;width:34px;height:3px;background:var(--indigo);vertical-align:middle;margin-right:16px;border-radius:2px}
+.card{background:var(--paper);border-radius:28px;box-shadow:0 2px 0 rgba(60,50,40,.04),0 30px 60px -18px rgba(42,37,31,.28),0 0 0 1px var(--line)}
+.ico{width:76px;height:76px;border-radius:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.ico svg{width:42px;height:42px}
+.w{display:inline-block;opacity:0}
+
+/* hook */
+.big{font-weight:800;font-size:150px;line-height:.95;letter-spacing:-.045em}
+.grad{background:linear-gradient(90deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:12px}
+.bar{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:44px;padding:12px 26px;border-radius:10px;letter-spacing:-.01em}
+
+/* list */
+.row{display:flex;align-items:center;gap:30px;padding:30px 34px;width:860px}
+.row h3{font-size:42px;font-weight:700;letter-spacing:-.02em}
+.row p{font-size:29px;color:var(--muted);margin-top:4px}
+
+/* chips */
+.chip{font-family:var(--mono);font-size:34px;padding:22px 32px;border-radius:999px;background:#fff;box-shadow:0 20px 40px -16px rgba(42,37,31,.3),0 0 0 1px var(--line);white-space:nowrap;font-weight:500}
+.chip i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--amber);margin-right:16px;vertical-align:middle;box-shadow:0 0 0 6px rgba(217,119,6,.15)}
+
+/* pill */
+.pill{display:flex;align-items:center;gap:26px;background:linear-gradient(#fff,#f6f4ef);border-radius:999px;padding:28px 70px 28px 40px;box-shadow:inset 0 -6px 0 rgba(60,50,40,.08),0 40px 70px -24px rgba(42,37,31,.45),0 0 0 1px var(--line)}
+.pill b{font-size:120px;font-weight:800;letter-spacing:-.05em;color:var(--navy);line-height:1}
+
+/* window */
+#win{left:60px;top:330px;width:960px;height:1400px;border-radius:30px;overflow:hidden;background:#fff;
+  box-shadow:0 60px 120px -30px rgba(42,37,31,.45),0 0 0 1px var(--line);transform-origin:50% 40%}
+.chrome{height:64px;background:#F4F6FB;border-bottom:1px solid #E7ECF2;display:flex;align-items:center;padding:0 26px;gap:12px;position:relative}
+.chrome i{width:18px;height:18px;border-radius:50%}
+.chrome span{position:absolute;left:0;right:0;text-align:center;font-size:22px;color:#7889A5;font-weight:600}
+.side{position:absolute;left:0;top:64px;bottom:0;width:230px;background:#F4F6FB;border-right:1px solid #E7ECF2;padding:22px 16px}
+.newchat{background:var(--indigo);color:#fff;border-radius:14px;font-size:21px;font-weight:700;padding:14px 18px}
+.side .lbl{font-size:15px;letter-spacing:.14em;color:#7889A5;font-weight:700;margin:26px 8px 12px}
+.side .it{font-size:19px;color:#3D4F6F;padding:12px 10px;border-radius:10px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side .it.on{background:#E8ECF4;color:#0F1729;font-weight:600}
+.main{position:absolute;left:230px;right:0;top:64px;bottom:0;overflow:hidden}
+#col{position:absolute;left:34px;right:34px;top:30px}
+.ubub{margin-left:auto;width:max-content;max-width:520px;background:#E8ECF4;color:#0F1729;font-size:26px;font-weight:600;padding:18px 26px;border-radius:22px 22px 6px 22px}
+.nhead{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;color:var(--indigo);margin-top:26px}
+.nhead small{color:#7889A5;font-weight:500}
+.inv{margin-top:14px;border:1px solid #E7ECF2;border-radius:18px;padding:18px 22px;position:relative;overflow:hidden}
+.inv .prog{position:absolute;left:0;top:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--violet))}
+.chk{display:flex;align-items:center;gap:16px;font-size:23px;color:#1A2333;padding:7px 0;font-weight:500}
+.spin{width:24px;height:24px;border-radius:50%;border:3px solid #DCE2EE;border-top-color:var(--indigo);position:relative;flex:none}
+.tick{position:absolute;inset:-3px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;opacity:0}
+.res{margin-top:22px;border:1px solid #E7ECF2;border-radius:22px;padding:24px 26px;position:relative;box-shadow:0 18px 40px -24px rgba(15,23,41,.25)}
+.res:before{content:"";position:absolute;left:24px;right:24px;top:0;height:4px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--blue),var(--violet))}
+.sec{font-family:var(--mono);font-size:17px;letter-spacing:.16em;color:#7889A5;font-weight:700;margin:6px 0 12px}
+.sec:before{content:"— "}
+.sit{font-size:25px;line-height:1.42;color:#1A2333;margin-bottom:20px}
+.tiles{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid #E7ECF2;border-radius:16px;overflow:hidden;margin-bottom:22px}
+.tile{padding:14px 16px;border-right:1px solid #E7ECF2}
+.tile:last-child{border-right:0}
+.tile .k{font-family:var(--mono);font-size:14px;letter-spacing:.1em;color:#7889A5;font-weight:700}
+.tile .v{font-size:25px;font-weight:800;margin:6px 0 2px}
+.tile .s{font-size:16px;color:#7889A5}
+.step{display:flex;gap:16px;margin-bottom:14px}
+.step .n{width:36px;height:36px;border-radius:50%;border:2px solid #C7CBFF;color:var(--indigo);font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;flex:none}
+.step b{display:block;font-size:24px;color:#0F1729}
+.step span{font-size:18px;color:#7889A5}
+#btn{position:relative;margin-top:16px;height:78px;border-radius:18px;background:linear-gradient(90deg,#6366F1,#8B5CF6);color:#fff;font-size:27px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 16px 30px -12px rgba(99,102,241,.7);overflow:hidden}
+#btnFix,#btnDone{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:14px;opacity:0}
+#btnDone{background:var(--teal)}
+#btnFill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.18)}
+.input{position:absolute;left:34px;right:34px;bottom:30px;height:76px;border:1.5px solid #DCE2EE;border-radius:18px;display:flex;align-items:center;padding:0 22px;font-size:24px;color:#9AA6BC;background:#fff}
+.input .send{position:absolute;right:12px;width:52px;height:52px;border-radius:14px;background:var(--indigo);display:flex;align-items:center;justify-content:center}
+#typed{color:#0F1729}
+.caret{display:inline-block;width:2px;height:28px;background:var(--indigo);vertical-align:middle;margin-left:2px}
+#meter{display:flex;align-items:center;gap:6px;height:60px;margin-top:16px;padding:0 6px}
+#meter i{flex:1;background:linear-gradient(var(--teal),#5EEAD4);border-radius:4px;height:10%}
+
+/* flow */
+.flow{display:flex;align-items:center;gap:26px;width:860px;padding:30px 36px}
+.flow .d{width:70px;height:70px;border-radius:50%;background:#EEF0FF;color:var(--indigo);font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center;flex:none}
+.flow h3{font-size:46px;font-weight:700;letter-spacing:-.02em}
+.flow h3 em{font-family:var(--serif);font-weight:400;font-size:54px}
+
+#cursor{left:0;top:0;width:54px;height:54px;z-index:50}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="bg"></div>
+
+<!-- ============ SCENE 1 · HOOK (0 – 4.6) ============ -->
+<div class="scene" data-in="0" data-out="4.6">
+  <div class="a card" data-in="0.15" data-out="4.45" data-anim="tilt" data-base="rotate(-7deg)" data-float="1" data-sfx="pop"
+       style="left:70px;top:150px;width:560px;padding:28px 30px;display:flex;gap:22px;align-items:center">
+    <div class="ico" style="background:rgba(229,72,77,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="#E5484D" stroke-width="2" stroke-linecap="round"><path d="M9 9v2a3 3 0 0 0 5.1 2.1M15 9.3V5a3 3 0 0 0-5.9-.7"/><path d="M19 11a7 7 0 0 1-1.2 3.9M5 11a7 7 0 0 0 11 5.7M12 18v3"/><path d="M3 3l18 18"/></svg></div>
+    <div><div style="font-size:30px;font-weight:700">Microphone not detected</div><div style="font-size:22px;color:var(--muted);margin-top:4px">They can't hear you. Check your settings.</div></div>
+  </div>
+  <div class="a card" data-in="0.35" data-out="4.45" data-anim="tilt" data-base="rotate(6deg)" data-float="2" data-sfx="pop"
+       style="left:520px;top:1390px;width:500px;padding:26px 30px">
+    <div style="font-size:20px;font-family:var(--mono);letter-spacing:.14em;color:#7889A5;font-weight:700">SOUND · OUTPUT</div>
+    <div style="font-size:30px;font-weight:700;margin:10px 0 18px">No output devices found</div>
+    <div style="height:10px;border-radius:6px;background:#E7ECF2;position:relative"><div style="position:absolute;left:0;top:0;bottom:0;width:0;background:#B4BCC8;border-radius:6px"></div><div style="position:absolute;left:-6px;top:-9px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)"></div></div>
+  </div>
+  <div class="a card" data-in="0.55" data-out="4.45" data-anim="tilt" data-base="rotate(-4deg)" data-float="3" data-sfx="pop"
+       style="left:60px;top:1500px;width:420px;padding:24px 26px;display:flex;gap:18px;align-items:center">
+    <div class="ico" style="background:rgba(217,119,6,.12);width:64px;height:64px"><svg viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg></div>
+    <div><div style="font-size:26px;font-weight:700">AirPods</div><div style="font-size:20px;color:var(--amber);font-weight:600">Connected · crackling</div></div>
+  </div>
+
+  <div class="a center" data-in="0.6" data-out="4.4" data-anim="up" style="top:610px;font-size:64px;font-weight:600;letter-spacing:-.02em">is your Mac's</div>
+  <div class="a center big" data-in="0.95" data-out="4.4" data-anim="pop" data-sfx="whoosh" style="top:710px">Audio</div>
+  <div class="a center big" data-in="1.25" data-out="4.4" data-anim="pop" style="top:850px"><span class="grad">acting up?</span></div>
+  <div class="a center" data-in="2.0" data-out="4.4" data-anim="up" data-sfx="pop" style="top:1060px"><span class="bar">here's what's actually going on</span></div>
+</div>
+
+<!-- ============ SCENE 2 · SYMPTOMS (4.6 – 11.2) ============ -->
+<div class="scene" data-in="4.6" data-out="11.2">
+  <div class="a center" data-in="4.75" data-out="11.0" data-anim="up" style="top:250px"><span class="eyebrow">Mic, camera, or audio</span></div>
+  <div class="a center" data-in="4.95" data-out="11.0" data-anim="up" data-sfx="whoosh" style="top:320px;font-size:84px;font-weight:800;letter-spacing:-.04em;line-height:1.02">it usually<br>looks like <span class="serif" style="font-size:100px;color:var(--indigo)">this…</span></div>
+
+  <div class="a card row" data-in="6.0" data-out="11.0" data-anim="left" data-sfx="pop" style="left:110px;top:640px">
+    <div class="ico" style="background:#EEF0FF"><svg viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg></div>
+    <div><h3>No sound at all</h3><p>Speakers silent, volume is up</p></div></div>
+  <div class="a card row" data-in="6.9" data-out="11.0" data-anim="right" data-sfx="pop" style="left:110px;top:840px">
+    <div class="ico" style="background:#EEF0FF"><svg viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg></div>
+    <div><h3>Mic dead on Zoom or Teams</h3><p>"Can you hear me?" … nope</p></div></div>
+  <div class="a card row" data-in="7.8" data-out="11.0" data-anim="left" data-sfx="pop" style="left:110px;top:1040px">
+    <div class="ico" style="background:#EEF0FF"><svg viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg></div>
+    <div><h3>AirPods crackle or cut out</h3><p>Or sound like a phone call</p></div></div>
+  <div class="a card row" data-in="8.7" data-out="11.0" data-anim="right" data-sfx="pop" style="left:110px;top:1240px">
+    <div class="ico" style="background:#EEF0FF"><svg viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></div>
+    <div><h3>Audio out of sync</h3><p>Lips move, sound lags behind</p></div></div>
+
+  <div class="a center serif" data-in="9.6" data-out="11.0" data-anim="up" style="top:1500px;font-size:58px;color:var(--muted)">sound familiar?</div>
+</div>
+
+<!-- ============ SCENE 3 · HIDDEN CAUSE (11.2 – 17.0) ============ -->
+<div class="scene" data-in="11.2" data-out="17.0">
+  <div class="a center" data-in="11.35" data-out="16.8" data-anim="up" style="top:300px;font-size:52px;font-weight:600;color:var(--muted)">here's the annoying part:</div>
+  <div class="a center" data-in="11.75" data-out="16.8" data-anim="pop" data-sfx="whoosh" style="top:390px;font-size:120px;font-weight:800;letter-spacing:-.045em;line-height:1">the cause is<br><span class="serif" style="font-size:150px;color:var(--indigo)">hidden.</span></div>
+
+  <div class="a chip" data-in="12.9" data-out="16.8" data-anim="pop" data-base="rotate(-4deg)" data-float="1" data-sfx="pop" style="left:70px;top:760px"><i></i>coreaudiod stalled</div>
+  <div class="a chip" data-in="13.3" data-out="16.8" data-anim="pop" data-base="rotate(3deg)" data-float="2" data-sfx="pop" style="left:470px;top:890px"><i></i>wrong input device</div>
+  <div class="a chip" data-in="13.7" data-out="16.8" data-anim="pop" data-base="rotate(-2deg)" data-float="3" data-sfx="pop" style="left:110px;top:1020px"><i></i>mic permission: off</div>
+  <div class="a chip" data-in="14.1" data-out="16.8" data-anim="pop" data-base="rotate(4deg)" data-float="1" data-sfx="pop" style="left:420px;top:1150px"><i></i>48 kHz ≠ 44.1 kHz</div>
+  <div class="a chip" data-in="14.5" data-out="16.8" data-anim="pop" data-base="rotate(-3deg)" data-float="2" data-sfx="pop" style="left:90px;top:1280px"><i></i>Bluetooth stuck in call mode</div>
+
+  <div class="a center" data-in="15.1" data-out="16.8" data-anim="up" style="top:1480px;font-size:44px;font-weight:600;line-height:1.35">so you restart, unplug, google it…<br><span class="serif" style="font-size:56px;color:var(--muted)">and it comes right back.</span></div>
+</div>
+
+<!-- ============ SCENE 4 · MEET NOAH (17.0 – 19.4) ============ -->
+<div class="scene" data-in="17.0" data-out="19.4">
+  <div class="a center" data-in="17.1" data-out="19.2" data-anim="up" style="top:610px;font-size:56px;font-weight:600;color:var(--muted)">so let</div>
+  <div class="a pill" data-in="17.35" data-out="19.2" data-anim="slam" data-sfx="whoosh" style="left:160px;top:720px">
+    <svg viewBox="0 0 120 120" width="140" height="140"><defs><clipPath id="c1"><circle cx="60" cy="58" r="34"/></clipPath><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(37,99,235,0.068)"/><stop offset="1" stop-color="rgba(37,99,235,0.150)"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><g clip-path="url(#c1)"><rect x="24" y="22" width="72" height="52" fill="url(#g2)"/><rect x="24" y="74" width="72" height="20" fill="url(#g3)"/></g><circle cx="60" cy="58" r="34" fill="none" stroke="#1A1D61" stroke-width="7"/><line x1="16" y1="74" x2="104" y2="74" stroke="#1A1D61" stroke-width="7"/></svg>
+    <b>Noah</b>
+  </div>
+  <div class="a center" data-in="17.8" data-out="19.2" data-anim="up" style="top:960px;font-size:56px;font-weight:600">handle it.</div>
+  <div class="a center serif" data-in="18.2" data-out="19.2" data-anim="up" style="top:1080px;font-size:50px;color:var(--muted)">describe the problem. Noah fixes your Mac.</div>
+</div>
+
+<!-- ============ SCENE 5 · DEMO (19.4 – 31.4) ============ -->
+<div class="scene" data-in="19.4" data-out="31.4">
+  <div class="a center" data-in="19.55" data-out="23.2" data-anim="up" style="top:150px;font-size:66px;font-weight:800;letter-spacing:-.03em">just say <span class="serif" style="font-size:80px;color:var(--indigo)">what's wrong</span></div>
+  <div class="a center" data-in="23.4" data-out="27.6" data-anim="up" style="top:150px;font-size:66px;font-weight:800;letter-spacing:-.03em">it finds the <span class="serif" style="font-size:80px;color:var(--indigo)">real cause</span></div>
+  <div class="a center" data-in="27.8" data-out="31.2" data-anim="up" style="top:150px;font-size:66px;font-weight:800;letter-spacing:-.03em">you approve. <span class="serif" style="font-size:80px;color:var(--teal)">it's fixed.</span></div>
+
+  <div id="win" class="a" data-in="19.5" data-out="31.2" data-anim="none">
+    <div class="chrome"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>Noah</span></div>
+    <div class="side">
+      <div class="newchat">+ New chat</div>
+      <div class="lbl">TODAY</div>
+      <div class="it on">Mic not working in Zoom</div>
+      <div class="lbl">EARLIER</div>
+      <div class="it">My Mac feels slow</div>
+      <div class="it">Storage almost full</div>
+      <div class="it">Wi-Fi keeps dropping</div>
+    </div>
+    <div class="main">
+      <div id="col">
+        <div id="ububW" style="opacity:0"><div class="ubub">My mic stopped working in Zoom</div></div>
+        <div id="invW" style="opacity:0">
+          <div class="nhead"><svg viewBox="0 0 120 120" width="30" height="30"><circle cx="60" cy="58" r="34" fill="none" stroke="#1A1D61" stroke-width="10"/><line x1="16" y1="74" x2="104" y2="74" stroke="#1A1D61" stroke-width="10"/></svg>Noah <small>· now</small></div>
+          <div class="inv"><div class="prog" id="invProg"></div>
+            <div class="chk"><div class="spin"><div class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg></div></div>Checking audio devices</div>
+            <div class="chk"><div class="spin"><div class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg></div></div>Checking microphone permissions</div>
+            <div class="chk"><div class="spin"><div class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg></div></div>Checking the audio service</div>
+          </div>
+        </div>
+        <div class="res" id="resW" style="opacity:0">
+          <div class="r" data-t="23.7"><div class="sec">SITUATION</div>
+          <div class="sit">Zoom is still listening to your <b>AirPods</b>, which disconnected — and the Mac's audio service stalled, so it never switched back to your built-in mic.</div></div>
+          <div class="r" data-t="24.4"><div class="sec">WHAT NOAH CHECKED</div></div>
+          <div class="tiles">
+            <div class="tile r" data-t="24.6"><div class="k">INPUT DEVICE</div><div class="v" style="color:var(--amber)">AirPods</div><div class="s">disconnected</div></div>
+            <div class="tile r" data-t="24.8"><div class="k">ZOOM MIC ACCESS</div><div class="v" style="color:var(--teal)">Allowed</div><div class="s">permission is fine</div></div>
+            <div class="tile r" data-t="25.0"><div class="k">AUDIO SERVICE</div><div class="v" style="color:var(--amber)">Stalled</div><div class="s">coreaudiod · 41 min</div></div>
+          </div>
+          <div class="r" data-t="25.4"><div class="sec">WHAT NOAH WOULD DO</div></div>
+          <div class="step r" data-t="25.6"><div class="n">1</div><div><b>Restart the Mac's audio service</b><span>Takes 2 seconds — nothing else closes</span></div></div>
+          <div class="step r" data-t="25.85"><div class="n">2</div><div><b>Switch input to MacBook Pro Microphone</b><span>Reversible anytime</span></div></div>
+          <div class="step r" data-t="26.1"><div class="n">3</div><div><b>Test the mic level</b><span>Confirms your Mac can hear you</span></div></div>
+          <div id="btn" class="r" data-t="26.4">
+            <div id="btnFill"></div>
+            <div id="btnMain" style="display:flex;align-items:center;gap:12px">Fix my audio <span style="font-size:30px">→</span></div>
+            <div id="btnFix"><div class="spin" style="border-color:rgba(255,255,255,.35);border-top-color:#fff" id="btnSpin"></div>Fixing — step <span id="stepN">1</span> of 3</div>
+            <div id="btnDone"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Fixed — your mic is back</div>
+          </div>
+          <div id="meterW" style="opacity:0"><div id="meter"></div></div>
+        </div>
+      </div>
+      <div class="input"><span id="typed"></span><span class="caret" id="caret"></span><span id="ph">Reply to Noah…</span>
+        <div class="send"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+    </div>
+  </div>
+  <svg id="cursor" class="a" data-in="26.7" data-out="29.6" data-anim="fade" viewBox="0 0 24 24"><path d="M4 2.5v17.2l4.6-4.4 3 6.7 3-1.3-3-6.6h6.3z" fill="#0F1729" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+</div>
+
+<!-- ============ SCENE 6 · HOW IT WORKS (31.4 – 35.4) ============ -->
+<div class="scene" data-in="31.4" data-out="35.4">
+  <div class="a center" data-in="31.5" data-out="35.2" data-anim="up" style="top:260px"><span class="eyebrow">Noah in action</span></div>
+  <div class="a center" data-in="31.65" data-out="35.2" data-anim="up" data-sfx="whoosh" style="top:330px;font-size:84px;font-weight:800;letter-spacing:-.04em;line-height:1.02">no Terminal.<br><span class="serif" style="font-size:100px;color:var(--indigo)">no guessing.</span></div>
+  <div class="a card flow" data-in="32.2" data-out="35.2" data-anim="up" data-sfx="pop" style="left:110px;top:680px"><div class="d">1</div><h3>You <em>describe</em></h3></div>
+  <div class="a card flow" data-in="32.55" data-out="35.2" data-anim="up" data-sfx="pop" style="left:110px;top:860px"><div class="d">2</div><h3>Noah <em>investigates</em></h3></div>
+  <div class="a card flow" data-in="32.9" data-out="35.2" data-anim="up" data-sfx="pop" style="left:110px;top:1040px"><div class="d">3</div><h3>You <em>approve</em></h3></div>
+  <div class="a card flow" data-in="33.25" data-out="35.2" data-anim="up" data-sfx="pop" style="left:110px;top:1220px"><div class="d" style="background:var(--teal);color:#fff">4</div><h3>Noah <em>fixes it</em></h3></div>
+  <div class="a center" data-in="33.8" data-out="35.2" data-anim="up" style="top:1460px;font-size:34px;color:var(--muted);font-weight:500">Nothing runs without your OK · every change logged</div>
+</div>
+
+<!-- ============ SCENE 7 · CTA (35.4 – 40) ============ -->
+<div class="scene" data-in="35.4" data-out="99">
+  <div class="a center" data-in="35.5" data-out="99" data-anim="pop" data-sfx="whoosh" style="top:470px">
+    <svg viewBox="0 0 120 120" width="260" height="260"><defs><clipPath id="c9"><circle cx="60" cy="58" r="34"/></clipPath><linearGradient id="g9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><g clip-path="url(#c9)"><rect x="24" y="22" width="72" height="52" fill="rgba(37,99,235,.1)"/><rect x="24" y="74" width="72" height="20" fill="url(#g9)"/></g><circle cx="60" cy="58" r="34" fill="none" stroke="#1A1D61" stroke-width="7"/><line x1="16" y1="74" x2="104" y2="74" stroke="#1A1D61" stroke-width="7"/></svg>
+  </div>
+  <div class="a center" data-in="35.9" data-out="99" data-anim="up" style="top:760px;font-size:112px;font-weight:800;letter-spacing:-.045em">Describe it.</div>
+  <div class="a center serif" data-in="36.3" data-out="99" data-anim="up" style="top:880px;font-size:124px;color:var(--indigo)">Approve it. Done.</div>
+  <div class="a center" data-in="36.9" data-out="99" data-anim="pop" data-sfx="pop" style="top:1100px">
+    <span style="display:inline-flex;align-items:center;gap:16px;background:var(--indigo);color:#fff;font-size:46px;font-weight:700;padding:28px 54px;border-radius:999px;box-shadow:0 24px 50px -16px rgba(79,70,229,.7)">Download Noah — free</span></div>
+  <div class="a center" data-in="37.3" data-out="99" data-anim="up" style="top:1260px;font-family:var(--mono);font-size:44px;font-weight:600;color:var(--navy)">onnoah.app</div>
+  <div class="a center" data-in="37.6" data-out="99" data-anim="up" style="top:1350px;font-size:30px;color:var(--muted)">First conversation free · macOS 12+ · Apple Silicon &amp; Intel</div>
+</div>
+
+</div>
+
+<script>
+const DURATION = 40;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3);
+const eIn=x=>x*x*x;
+const eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eBack=x=>{const c1=1.55,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+
+const animEls=[...document.querySelectorAll('.a')];
+const scenes=[...document.querySelectorAll('.scene')];
+const stepEls=[...document.querySelectorAll('.r')];
+const $=id=>document.getElementById(id);
+const meter=$('meter'); for(let i=0;i<28;i++) meter.appendChild(document.createElement('i'));
+const bars=[...meter.children];
+const chks=[...document.querySelectorAll('.chk')];
+const TYPE="My mic stopped working in Zoom";
+
+function generic(el,t){
+  const tin=+el.dataset.in, tout=+el.dataset.out, kind=el.dataset.anim||'up', base=el.dataset.base||'';
+  if(kind==='none') return;
+  const p=prog(t,tin,tin+0.55), q=prog(t,tout-0.35,tout);
+  const op=Math.min(prog(t,tin,tin+0.22),1-eIn(q));
+  let tr='';
+  const b=eBack(p), o=eOut(p);
+  switch(kind){
+    case 'pop': tr=`scale(${lerp(.55,1,b)})`; break;
+    case 'up': tr=`translateY(${lerp(70,0,o)}px)`; break;
+    case 'left': tr=`translateX(${lerp(-420,0,b)}px)`; break;
+    case 'right': tr=`translateX(${lerp(420,0,b)}px)`; break;
+    case 'tilt': tr=`perspective(1400px) translateY(${lerp(160,0,o)}px) rotateX(${lerp(40,0,o)}deg) scale(${lerp(.8,1,b)})`; break;
+    case 'slam': tr=`translateX(${lerp(-1100,0,eBack(prog(t,tin,tin+0.6)))}px) rotate(${lerp(-6,0,o)}deg)`; break;
+    case 'fade': tr=''; break;
+  }
+  if(q>0) tr+=` translateY(${-50*eIn(q)}px) scale(${1-.06*q})`;
+  if(el.dataset.float){const k=+el.dataset.float; tr+=` translateY(${Math.sin(t*1.6+k*2)*10}px) rotate(${Math.sin(t*1.1+k)*1.2}deg)`;}
+  el.style.opacity=op; el.style.transform=tr+' '+base;
+}
+
+function render(t){
+  for(const s of scenes){const a=+s.dataset.in,b=+s.dataset.out; s.style.opacity=(t>=a&&t<b)?1:0;}
+  for(const el of animEls) generic(el,t);
+
+  // ---- demo window ----
+  const win=$('win');
+  const we=eOut(prog(t,19.5,20.4)), wx=eIn(prog(t,30.85,31.25));
+  win.style.opacity=Math.min(prog(t,19.5,19.75),1-wx);
+  const zm=1+0.17*eIO(prog(t,23.6,24.7)); win.style.transformOrigin='62% 30%';
+  win.style.transform=`perspective(2400px) translateY(${lerp(260,0,we)+(-60*wx)}px) rotateX(${lerp(14,0,we)}deg) rotateY(${lerp(-12,0,we)}deg) scale(${lerp(.86,1,we)*(1-.05*wx)*zm})`;
+
+  // typing
+  const typeP=prog(t,19.9,21.1), n=Math.round(typeP*TYPE.length);
+  const sent=t>=21.25;
+  $('typed').textContent=sent?'':TYPE.slice(0,n);
+  $('ph').style.display=(n>0&&!sent)?'none':'inline';
+  $('caret').style.opacity=(!sent&&t>19.7)?(Math.floor(t*2.5)%2?0:1):0;
+  if(sent){$('caret').style.opacity=0}
+
+  const ub=$('ububW'); const up=eBack(prog(t,21.25,21.7));
+  ub.style.opacity=prog(t,21.25,21.4); ub.style.transform=`translateY(${lerp(40,0,up)}px) scale(${lerp(.9,1,up)})`; ub.style.transformOrigin='right bottom';
+  const iv=$('invW'); iv.style.opacity=prog(t,21.55,21.8); iv.style.transform=`translateY(${lerp(30,0,eOut(prog(t,21.55,22)))}px)`;
+  $('invProg').style.width=(eIO(prog(t,21.6,23.3))*100)+'%';
+  chks.forEach((c,i)=>{const done=21.95+i*0.45+0.5; const sp=c.querySelector('.spin'), tk=c.querySelector('.tick');
+    sp.style.transform=`rotate(${t*540}deg)`; const d=prog(t,done,done+0.15); tk.style.opacity=d; tk.style.transform=`rotate(${-t*540}deg) scale(${lerp(.4,1,eBack(prog(t,done,done+.3)))})`;
+    c.style.opacity=prog(t,21.7+i*0.25,21.9+i*0.25);});
+
+  const rs=$('resW'); rs.style.opacity=prog(t,23.35,23.6); rs.style.transform=`translateY(${lerp(40,0,eOut(prog(t,23.35,23.9)))}px)`;
+  // scroll chat column so the result card is in view
+  $('col').style.transform=`translateY(${-lerp(0,265,eIO(prog(t,23.3,24.3)))}px)`;
+  for(const r of stepEls){const a=+r.dataset.t; const p=eOut(prog(t,a,a+0.4)); r.style.opacity=prog(t,a,a+0.2); r.style.transform=`translateY(${lerp(18,0,p)}px)`;}
+
+  // button states + cursor
+  const btn=$('btn'); const br=btn.getBoundingClientRect(); const st=document.getElementById('stage').getBoundingClientRect();
+  const sc=st.width/1080; const bx=(br.left-st.left+br.width*0.58)/sc, by=(br.top-st.top+br.height*0.55)/sc;
+  const cp=eIO(prog(t,26.75,27.85));
+  const cx=lerp(980,bx,cp)+Math.sin(cp*Math.PI)*-60, cy=lerp(1860,by,cp);
+  const click=prog(t,28.0,28.12)-prog(t,28.12,28.3);
+  $('cursor').style.left=cx+'px'; $('cursor').style.top=cy+'px';
+  $('cursor').style.transform=`scale(${1-0.18*click})`+($('cursor').style.transform.includes('translate')?'':'');
+  const pressed=1-0.03*click;
+  if(t<28.12){ /* rest */ }
+  const fixing=t>=28.12&&t<29.7, done=t>=29.7;
+  btn.style.transform=`scale(${pressed*(done?1+0.03*Math.sin(prog(t,29.7,30.1)*Math.PI):1)})`;
+  $('btnMain').style.opacity=t<28.12?1:0;
+  $('btnFix').style.opacity=fixing?1:0;
+  $('btnDone').style.opacity=done?1:0;
+  $('btnFill').style.width=(fixing?prog(t,28.12,29.7)*100:0)+'%';
+  $('btnSpin').style.transform=`rotate(${t*600}deg)`;
+  $('stepN').textContent=1+Math.min(2,Math.floor(prog(t,28.12,29.7)*3));
+  btn.style.boxShadow=done?'0 16px 30px -12px rgba(13,148,136,.7)':'0 16px 30px -12px rgba(99,102,241,.7)';
+
+  const mw=$('meterW'); mw.style.opacity=prog(t,29.8,30.05);
+  bars.forEach((b,i)=>{const v=Math.abs(Math.sin(t*7.3+i*0.9)*Math.sin(t*3.1+i*0.37))*0.85+0.12; b.style.height=(t>29.8?v*100:8)+'%';});
+}
+window.render=render; window.DURATION=DURATION;
+window.sfxTimes=()=>[...document.querySelectorAll('[data-sfx]')].map(e=>({t:+e.dataset.in,k:e.dataset.sfx}));
+
+// live preview: fit stage to window and loop
+if(!location.search.includes('render')){
+  const fit=()=>{const s=Math.min(innerWidth/1080,innerHeight/1920);document.getElementById('stage').style.transform=`scale(${s})`;document.body.style.height=(1920*s)+'px'};
+  addEventListener('resize',fit);fit();
+  const t0=performance.now();
+  (function loop(){render(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(loop)})();
+}
+</script>
+</body>
+</html>
