@@ -8,7 +8,7 @@
 - **Ride the trust question people already have:** "Would you let AI fix your computer?" is a high-curiosity hook *and* matches the in-video quiz, so comments (YES/NO) boost reach.
 - **Use our phrases** (brand kit): *what's actually wrong · in plain English · it's probably not junk · shows you before it touches anything · nothing runs until you approve.*
 - **Never say** (brand kit): "free to use", "no subscription", "trial", "IT", "scan" as the value, hype words (revolutionary, powerful, next-gen…), and no absolute privacy "never" claims.
-- **Platform:** keep copy platform-neutral ("computer"/"PC"). The brand kit describes a macOS app while these screenshots are Windows; confirm before adding "Mac" or "Windows" keywords.
+- **Platform:** Noah runs on **Mac and Windows**, so target both audiences: "slow Mac" and "slow PC/Windows" searches are separate, big pools. Say "Mac and Windows" once, and keep the rest about "your computer". (The demo footage is the Windows app.)
 
 ---
 
@@ -17,11 +17,11 @@
 **Title (pick one; A/B test #1 vs #2):**
 1. Would You Let AI Fix Your Computer? 🤔 #Shorts  ← recommended
 2. Slow Computer? It's Probably Not Junk. #Shorts
-3. 5 Things Noah Does When Your PC Is Acting Up
+3. Slow Mac or PC? 5 Things Noah Does #Shorts
 
 **Description (first 2 lines show in search; keep them as-is):**
 ```
-Slow computer? Noah finds what's actually wrong, explains it in plain English, and nothing runs until you approve.
+Slow computer? Noah finds what's actually wrong, explains it in plain English, and nothing runs until you approve. Works on Mac and Windows.
 
 Quick quiz: does Noah change things on your computer without asking? Comment YES or NO, then watch the answer 👀
 
@@ -35,11 +35,11 @@ Quick quiz: does Noah change things on your computer without asking? Comment YES
 👉 https://onnoah.app
 Describe it. Approve it. Done.
 
-#Shorts #SlowComputer #PCTips
+#Shorts #SlowComputer #MacTips #WindowsTips
 ```
 
 **Tags (most-searched first):**
-slow computer, computer running slow, why is my computer so slow, how to fix a slow computer, what is slowing down my computer, pc running slow, fix slow pc, computer problems, startup programs slowing computer, too many background apps, computer cleaner alternative, ai fix computer, ai computer help, computer help app, pc tips, computer tips, tech tips, noah, onnoah
+slow computer, computer running slow, why is my computer so slow, how to fix a slow computer, what is slowing down my computer, slow mac, mac running slow, why is my mac so slow, slow windows pc, windows running slow, slow laptop, pc running slow, fix slow pc, computer problems, startup programs slowing computer, too many background apps, computer cleaner alternative, ai fix computer, ai computer help, computer help app, mac tips, windows tips, pc tips, computer tips, tech tips, noah, onnoah
 
 **Pinned comment (drives replies):**
 ```
@@ -55,9 +55,9 @@ TikTok search reads the caption, the on-screen text and the speech, so keywords 
 
 **Caption:**
 ```
-Would you let AI fix your computer? 🤔 Comment YES or NO 👇 Slow computer? Noah finds what's actually wrong, and nothing runs until you approve. #slowcomputer #pctips #techtok #techquiz #fyp
+Would you let AI fix your computer? 🤔 Comment YES or NO 👇 Slow Mac or PC? Noah finds what's actually wrong, and nothing runs until you approve. #slowcomputer #mactips #windowstips #techtok #techquiz
 ```
-**Hashtags (keep to 4–6):** #slowcomputer #pctips #techtok #techquiz #computertips #fyp
+**Hashtags (keep to 4–6):** #slowcomputer #mactips #windowstips #techtok #techquiz (swap in #pctips or #fyp to test)
 **Boosters:**
 - Poll sticker at 0:02: "Does Noah change things without asking?" YES / NO
 - Reply to the top YES comments with a video reply showing the approval moment (0:19)
@@ -71,14 +71,14 @@ Would you let AI fix your computer? 🤔 Comment YES or NO 👇 Slow computer? N
 ```
 Would you let AI fix your computer? 🤔
 
-Slow computer? It's probably not junk. Noah finds what's actually wrong, explains it in plain English, and shows you before it touches anything.
+Slow Mac or PC? It's probably not junk. Noah finds what's actually wrong, explains it in plain English, and shows you before it touches anything. Works on Mac and Windows.
 
 Quick quiz: does Noah change things without asking? Comment YES or NO 👇 (answer at the end)
 
 Describe it. Approve it. Done. 👉 link in bio (onnoah.app)
 .
 .
-#slowcomputer #computertips #pctips #techtips #techreels #techquiz #computerhelp #noah
+#slowcomputer #slowmac #mactips #windowstips #pctips #techtips #techreels #techquiz #computerhelp #noah
 ```
 **Story:** share with a quiz sticker ("Does Noah change things without asking?" ✅ NO / ❌ YES).
 **Cover:** `noah-byte-5-noah-features-thumbnail.png`
@@ -90,6 +90,6 @@ Animated robot hosts a quick quiz about the Noah app, then shows five real featu
 ---
 
 ## Universal
-**One-liner:** Slow computer? Noah finds what's actually wrong, explains it in plain English, and nothing runs until you approve.
-**Hashtag bank:** #slowcomputer #computerrunningslow #pctips #computertips #techtips #techquiz #techtok #techreels #shorts #noah
+**One-liner:** Slow Mac or PC? Noah finds what's actually wrong, explains it in plain English, and nothing runs until you approve.
+**Hashtag bank:** #slowcomputer #computerrunningslow #slowmac #mactips #windowstips #pctips #computertips #techtips #techquiz #techtok #techreels #shorts #noah
 **Best hook to reuse as a text overlay on reposts:** "Would you let AI fix your computer?"
