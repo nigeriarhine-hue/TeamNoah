@@ -1,4 +1,4 @@
-# SEO & posting pack — "I WAS ABOUT TO REPLACE MY PC!" (Byte ep. 3)
+# SEO & posting pack — "I WAS ABOUT TO REPLACE MY PC!" (ep. 3)
 
 **Video:** `noah-byte-replace-my-pc.mp4` (~26 s, 9:16) · **Thumbnail:** `noah-byte-replace-my-pc-thumbnail.png`
 **Core search intent:** "PC is slow — do I need a new computer?" / "should I replace my computer"
@@ -17,11 +17,11 @@
 
 **Description:**
 ```
-Byte was SO done with his slow PC that he packed it into a box… then saw the price of a new one. 😳💸
+I was SO done with my slow PC that I started packing it into a box… then I saw the price of a new one. 😳💸
 
-Plot twist: maybe he didn't need a new computer. He needed to figure out what was wrong first.
+Plot twist: maybe I didn't need a new computer. I needed to figure out what was wrong first.
 
-That's when he tried Noah. It checked his PC, explained what it found, and showed what it recommended. He got to approve what happened before anything changed.
+That's when I tried Noah. It checked my PC, explained what it found, and showed me what it recommended. I got to approve what happened before anything changed.
 
 👉 Free PC check before you spend money: https://onnoah.app
 Describe it. Approve it. Done.
@@ -30,7 +30,7 @@ Describe it. Approve it. Done.
 ```
 
 **Tags:**
-slow pc, slow computer, why is my computer slow, do i need a new computer, should i replace my pc, pc running slow, computer running slow, check pc before buying, new pc, pc diagnosis, diagnose computer problems, startup programs, background apps, pc tips, tech tips, computer tips, noah, onnoah, byte robot, animated tech creator
+slow pc, slow computer, why is my computer slow, do i need a new computer, should i replace my pc, pc running slow, computer running slow, check pc before buying, new pc, pc diagnosis, diagnose computer problems, startup programs, background apps, pc tips, tech tips, computer tips, noah, onnoah, animated robot, animated tech creator
 
 **Pinned comment:**
 ```
@@ -60,7 +60,7 @@ I was about to replace my PC 😳📦
 
 Then I saw the price of a new one… 💸
 
-Before you spend money replacing your computer, check it first. Byte tried Noah: it checked his PC, explained what it found and showed what it recommended. He approved what happened before anything changed.
+Before you spend money replacing your computer, check it first. I tried Noah: it checked my PC, explained what it found and showed me what it recommended. I approved what happened before anything changed.
 
 Free PC check 👉 link in bio (onnoah.app)
 .
@@ -70,7 +70,7 @@ Free PC check 👉 link in bio (onnoah.app)
 **Cover:** `noah-byte-replace-my-pc-thumbnail.png`
 **Alt text:**
 ```
-Animated blue-and-purple robot Byte packs his computer accessories into a cardboard box, is shocked by a price tag on a new PC, has a lightbulb idea, and uses the Noah app to check his PC and approve its recommendations before deciding anything.
+An animated blue-and-purple robot packs his computer accessories into a cardboard box, is shocked by a price tag on a new PC, has a lightbulb idea, and uses the Noah app to check his PC and approve its recommendations before deciding anything.
 ```
 
 ---
@@ -78,6 +78,6 @@ Animated blue-and-purple robot Byte packs his computer accessories into a cardbo
 ## Universal assets
 
 **Hook line:** "I think it's time to say goodbye to this thing."
-**Short description (55 words):** Fed up with his slow PC, Byte starts packing it into a box until he sees what a new computer costs. Lightbulb moment: diagnose first, don't guess. He tries Noah, which checks his PC, explains what it found and shows recommendations, and he approves before anything changes. Check it before you spend money.
+**Short description (55 words):** Fed up with a slow PC, a frustrated tech creator starts packing it into a box until he sees what a new computer costs. Lightbulb moment: diagnose first, don't guess. He tries Noah, which checks his PC, explains what it found and shows recommendations, and he approves before anything changes. Check it before you spend money.
 **Hashtag bank:** #slowpc #slowcomputer #pctips #techtips #computertips #newpc #techtok #techreels #shorts #noah
 **A/B title test:** #1 (confession) vs #2 (instruction).
