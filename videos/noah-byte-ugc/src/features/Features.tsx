@@ -83,7 +83,7 @@ const SHOTS: Shot[] = [
   shot("IMG_0588.png", F4, mid4, { cx: 690, cy: 600, w: 640 }, { cx: 690, cy: 650, w: 620 }),
   shot("IMG_0592.png", mid4, REVEAL_FROM, { cx: 750, cy: 670, w: 820 }, { cx: 750, cy: 694, w: 760 }),
   // 5 reports back
-  shot("IMG_0595.png", F5, UI_END + 6, { cx: 750, cy: 400, w: 760 }, { cx: 750, cy: 470, w: 740 }),
+  shot("IMG_0595.png", F5 - 16, UI_END + 6, { cx: 750, cy: 400, w: 760 }, { cx: 750, cy: 470, w: 740 }),
 ];
 const HL: Highlight[] = [
   { img: "IMG_0583.png", from: F1 + 14, to: mid1, x: 375, y: 904, w: 753, h: 64, color: "#8B5CF6" },
