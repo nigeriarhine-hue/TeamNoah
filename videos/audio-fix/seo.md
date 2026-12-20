@@ -77,3 +77,17 @@ onnoah.app
 - **Add captions:** turn on auto-captions in TikTok/Reels; the on-screen text already covers most of the voiceover.
 - **Post at** a weekday lunchtime or early evening (your audience's time zone), then reply to the early comments.
 - **Link back** from the website's Fix Library "Mic, camera, or audio" page, if you can embed the YouTube Short there.
+
+---
+
+## General tags (reuse on every Noah video)
+
+**YouTube tags** (add these to the video-specific ones above)
+```
+noah, noah app, onnoah, mac help, mac troubleshooting, fix my mac, mac problems, macbook problems, mac tips, macbook tips, macbook pro, macbook air, macos, apple tips, mac tutorial, ai mac assistant, ai tech support, computer help, tech support, mac not working, mac fix, mac repair, cleanmymac alternative, mac maintenance
+```
+
+**General hashtags** (use 3–5 per post and change them up between posts)
+```
+#Noah #MacTips #MacBook #MacOS #AppleTips #TechTips #TechTok #TechHacks #MacHelp #FixMyMac #AITools #Productivity #WorkFromHome #Apple
+```
