@@ -43,7 +43,7 @@ slow computer, computer running slow, why is my computer so slow, how to fix a s
 
 **Pinned comment (drives replies):**
 ```
-Quiz answer: NO. Noah shows you before it touches anything, and nothing runs until you approve ✅ Which of the 5 would you use first: 1, 2, 3, 4 or 5? 👇
+Quiz answer: NO ✅ Nothing runs until you approve. Now your turn: what's your computer doing that drives you crazy? Describe it in your own words 👇
 ```
 
 **Playlist:** add to a "Fix Your Computer" Shorts playlist with episodes 1–3 (slow PC, storage full, replace my PC) to chain views.
