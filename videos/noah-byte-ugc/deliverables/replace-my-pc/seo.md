@@ -17,11 +17,9 @@
 
 **Description:**
 ```
-I was SO done with my slow PC that I started packing it into a box… then I saw the price of a new one. 😳💸
+Thinking about replacing your slow PC? 😳💸 New computers aren't cheap, and a slow PC doesn't always mean you need a new one.
 
-Plot twist: maybe I didn't need a new computer. I needed to figure out what was wrong first.
-
-That's when I tried Noah. It checked my PC, explained what it found, and showed me what it recommended. I got to approve what happened before anything changed.
+Before you spend money, figure out what's actually going on. Noah checks your PC, explains what it finds, and shows you what it recommends. You approve what happens before anything changes.
 
 👉 Free PC check before you spend money: https://onnoah.app
 Describe it. Approve it. Done.
