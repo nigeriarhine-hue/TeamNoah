@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Noah — audio short thumbnail</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
+<style>
+:root{--ink:#2A251F;--muted:rgba(60,50,40,.62);--line:rgba(60,50,40,.14);--indigo:#4F46E5;--violet:#7C3AED;--blue:#2563EB;--teal:#0D9488;--navy:#1A1D61;--red:#E5484D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans",sans-serif;color:var(--ink)}
+.s{position:relative;overflow:hidden;background:#ECE8DF}
+.bg{position:absolute;inset:0;background:radial-gradient(60% 45% at 85% 10%,rgba(99,102,241,.25),transparent 70%),radial-gradient(55% 40% at 5% 95%,rgba(124,58,237,.16),transparent 70%),radial-gradient(circle at 1px 1px,rgba(60,50,40,.10) 1.6px,transparent 1.7px) 0 0/44px 44px}
+.card{position:absolute;background:#fff;border-radius:28px;box-shadow:0 30px 60px -18px rgba(42,37,31,.32),0 0 0 1px var(--line);display:flex;align-items:center;gap:22px}
+.ico{border-radius:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.t1{font-weight:800}.t2{color:var(--muted)}
+.grad{display:inline-block;padding-bottom:.14em;background:linear-gradient(90deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+.bar{display:table;background:var(--ink);color:#fff;font-weight:700;border-radius:12px}
+.pill{position:absolute;display:flex;align-items:center;background:linear-gradient(#fff,#f6f4ef);border-radius:999px;box-shadow:inset 0 -5px 0 rgba(60,50,40,.08),0 30px 60px -20px rgba(42,37,31,.45),0 0 0 1px var(--line)}
+.pill b{font-weight:800;letter-spacing:-.05em;color:var(--navy);line-height:1}
+
+/* vertical 1080x1920 */
+#v{width:1080px;height:1920px}
+#v .head{position:absolute;left:0;right:0;top:560px;text-align:center}
+#v .head .a{font-size:84px;font-weight:700;letter-spacing:-.03em}
+#v .head .b{font-size:200px;font-weight:800;letter-spacing:-.05em;line-height:.92}
+#v .bar{font-size:52px;padding:16px 32px;margin:10px auto 0}
+/* horizontal 1280x720 */
+#h{width:1280px;height:720px}
+#h .head{position:absolute;left:70px;top:120px}
+#h .head .a{font-size:46px;font-weight:700;letter-spacing:-.02em}
+#h .head .b{font-size:118px;font-weight:800;letter-spacing:-.05em;line-height:.95}
+#h .bar{font-size:34px;padding:12px 22px;margin-top:4px}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="logo" viewBox="0 0 120 120"><defs><clipPath id="c1"><circle cx="60" cy="58" r="34"/></clipPath><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><g clip-path="url(#c1)"><rect x="24" y="22" width="72" height="52" fill="rgba(37,99,235,.1)"/><rect x="24" y="74" width="72" height="20" fill="url(#g3)"/></g><circle cx="60" cy="58" r="34" fill="none" stroke="#1A1D61" stroke-width="7"/><line x1="16" y1="74" x2="104" y2="74" stroke="#1A1D61" stroke-width="7"/></symbol>
+<symbol id="micoff" viewBox="0 0 24 24"><g fill="none" stroke="#E5484D" stroke-width="2" stroke-linecap="round"><path d="M9 9v2a3 3 0 0 0 5.1 2.1M15 9.3V5a3 3 0 0 0-5.9-.7"/><path d="M19 11a7 7 0 0 1-1.2 3.9M5 11a7 7 0 0 0 11 5.7M12 18v3"/><path d="M3 3l18 18"/></g></symbol>
+<symbol id="spk" viewBox="0 0 24 24"><g fill="none" stroke="#E5484D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></g></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" fill="none" stroke="#fff" stroke-width="3"/></symbol>
+</defs></svg>
+
+<div id="v" class="s"><div class="bg"></div>
+  <div class="card" style="left:70px;top:150px;width:600px;padding:30px;transform:rotate(-7deg)">
+    <div class="ico" style="width:84px;height:84px;background:rgba(229,72,77,.12)"><svg width="46" height="46"><use href="#micoff"/></svg></div>
+    <div><div class="t1" style="font-size:34px">Microphone not detected</div><div class="t2" style="font-size:24px;margin-top:4px">They can't hear you.</div></div></div>
+  <div class="card" style="left:560px;top:330px;width:460px;padding:26px;transform:rotate(6deg)">
+    <div class="ico" style="width:72px;height:72px;background:rgba(229,72,77,.12)"><svg width="40" height="40"><use href="#spk"/></svg></div>
+    <div><div class="t1" style="font-size:30px">No output devices</div><div class="t2" style="font-size:22px">Sound · Output</div></div></div>
+  <div class="head"><div class="a">Mac audio</div><div class="b grad">not<br>working?</div><div class="bar">the real fix · no Terminal</div></div>
+  <div class="card" style="left:110px;top:1330px;width:860px;padding:30px 34px;background:var(--teal);color:#fff;transform:rotate(-2deg);box-shadow:0 30px 60px -18px rgba(13,148,136,.6)">
+    <div class="ico" style="width:80px;height:80px;background:rgba(255,255,255,.2)"><svg width="44" height="44"><use href="#ok"/></svg></div>
+    <div><div class="t1" style="font-size:44px">Fixed — your mic is back</div><div style="font-size:26px;opacity:.85;margin-top:4px">Noah found a stalled audio service</div></div></div>
+  <div class="pill" style="left:290px;top:1600px;gap:18px;padding:18px 50px 18px 26px"><svg width="96" height="96"><use href="#logo"/></svg><b style="font-size:84px">Noah</b></div>
+</div>
+
+<div id="h" class="s"><div class="bg"></div>
+  <div class="head"><div class="a">Mac audio</div><div class="b grad">not working?</div><div class="bar">the real fix · no Terminal</div></div>
+  <div class="card" style="left:830px;top:70px;width:410px;padding:22px;transform:rotate(5deg)">
+    <div class="ico" style="width:64px;height:64px;background:rgba(229,72,77,.12)"><svg width="36" height="36"><use href="#micoff"/></svg></div>
+    <div><div class="t1" style="font-size:25px">Microphone not detected</div><div class="t2" style="font-size:18px">They can't hear you.</div></div></div>
+  <div class="card" style="left:780px;top:430px;width:450px;padding:22px 24px;background:var(--teal);color:#fff;transform:rotate(-3deg);box-shadow:0 30px 60px -18px rgba(13,148,136,.6)">
+    <div class="ico" style="width:62px;height:62px;background:rgba(255,255,255,.2)"><svg width="34" height="34"><use href="#ok"/></svg></div>
+    <div><div class="t1" style="font-size:28px">Fixed — mic is back</div><div style="font-size:17px;opacity:.85">Stalled audio service, restarted</div></div></div>
+  <div class="pill" style="left:70px;top:560px;gap:12px;padding:10px 34px 10px 16px"><svg width="64" height="64"><use href="#logo"/></svg><b style="font-size:54px">Noah</b></div>
+</div>
+</body></html>
