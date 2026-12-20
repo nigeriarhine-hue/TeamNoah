@@ -38,8 +38,8 @@ Describe it. Approve it. Done.
 #Shorts #SlowComputer #MacTips #WindowsTips
 ```
 
-**Tags (most-searched first):**
-slow computer, computer running slow, why is my computer so slow, how to fix a slow computer, what is slowing down my computer, slow mac, mac running slow, why is my mac so slow, slow windows pc, windows running slow, slow laptop, pc running slow, fix slow pc, computer problems, startup programs slowing computer, too many background apps, computer cleaner alternative, ai fix computer, ai computer help, computer help app, mac tips, windows tips, pc tips, computer tips, tech tips, noah, onnoah
+**Tags (most-searched first, 378/500 YouTube characters):**
+slow computer, computer running slow, why is my computer so slow, how to fix a slow computer, what is slowing down my computer, slow mac, mac running slow, why is my mac so slow, slow windows pc, windows running slow, slow laptop, fix slow pc, startup programs slowing computer, computer cleaner alternative, ai fix computer, mac tips, windows tips, noah, onnoah
 
 **Pinned comment (drives replies):**
 ```
